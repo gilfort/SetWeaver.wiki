@@ -11,11 +11,11 @@ Use **item tags**. Each set definition is linked to a tag. For example:
 
 ### Can the same armor piece have multiple set bonuses?
 
-Yes! If an armor piece matches multiple tags (e.g., `c:armors` and `c:armors/iron`), all matching sets are registered. The player can **SHIFT + scroll** to view each set's bonuses in the tooltip.
+Yes! If an armor piece matches multiple tags (e.g., `c:armors` and `minecraft:chest_armor`), all matching sets are registered. The player can **SHIFT + scroll** to view each set's bonuses in the tooltip.
 
 ### Do set bonuses stack between tiers?
 
-**No.** Each part threshold (2Part, 3Part, 4Part) is a **complete, standalone** bonus. When you equip a 4th piece, the 4Part bonus **replaces** the 3Part bonus entirely. Design each tier as a full bonus.
+**No.** Each part threshold (2Part, 3Part, 4Part) is a **complete, standalone** bonus. When you equip a 4th piece, the 4Part bonus **replaces** the 3Part bonus entirely. Design each tier as a full bonus. If a part is empty, the previous part bonus will be applied (1Part is defined, 2Part empty, 3Part empty, 4Part defined ==> if 3Part is equipped, 1Part bonus is applied)
 
 ### How do I make a bonus apply to all players?
 
