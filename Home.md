@@ -8,7 +8,7 @@
 
 - [[Getting Started]]
 - [[Commands]]
-- [[Set Editor — Creating & Editing Sets]]
+- [[Set Editor]]
 - [[Roles & Levels]]
 - [[Armor Set JSON Format]]
 - [[Attribute Packages]]
