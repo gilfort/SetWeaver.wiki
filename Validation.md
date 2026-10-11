@@ -1,44 +1,24 @@
 # Validation
 
-SetWeaver includes a built-in validation system that checks all set definitions for errors.
+Sets Manager → **Validate** checks every `.json` file in `config/setweaver/set_armor/` on the server and lists the
+result per file on the right. The same checks run on every load; problems are also written to the server log.
 
-## Running Validation
+| Result | Meaning |
+|---|---|
+| ✔ green | loaded without changes |
+| ⚠ yellow | loaded, but invalid entries were skipped or corrected |
+| ✘ red | not loaded |
 
-1. Open the Sets Manager (`/setweaver editor`)
-2. Click **Validate** in the bottom bar
-3. Results are displayed in the right panel
+## Checks
 
-## What Gets Checked
+Errors (file not loaded):
+- Folder is not `{role}/{level}/`, `all_roles/{level}/` or `all_roles_all_levels/`; level folder is not a number.
+- File name is not `namespace__path.json` or not a valid tag id.
+- No valid JSON object, missing or empty `parts`.
 
-### Tag Validation
-- Tag must not be empty
-- Tag must include a namespace (e.g., `c:armors`, not just `armors`)
-- Tag must reference an existing registered tag
-
-### Scope Validation
-- If a specific role is set, a specific level must also be set
-- `ALL roles + specific level` is valid
-- `Specific role + ALL levels` is valid
-- `Specific role + no level` is **invalid**
-
-### Part Validation
-- At least **one** part threshold must be enabled (1Part, 2Part, 3Part, or 4Part)
-- Every enabled part must have at least **one** effect or attribute
-- Empty enabled parts are flagged as errors
-
-### Effect Validation
-- Effect ID must not be empty
-- Effect must reference a valid registered effect
-
-### Attribute Validation
-- Attribute ID must not be empty
-- Operation must be selected (`addition`, `multiply_base`, or `multiply_total`)
-- Value must be a valid number
-
-## Error Display
-
-Validation results show as a list with color-coded messages:
-- **Red** — Errors that prevent the set from working correctly
-- **Green** — "All sets valid" when no issues are found
-
-Each error message includes the **file name** and **specific field** that failed validation.
+Warnings (entry skipped or corrected):
+- Threshold key not `1Part` … `4Part`.
+- Unknown effect or attribute id (e.g. from a mod that is not installed).
+- Unknown `modifier` (allowed: `addition`, `multiply_base`, `multiply_total`).
+- Amplifier outside 0–9 (clamped).
+- No threshold grants anything.

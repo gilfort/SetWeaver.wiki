@@ -1,29 +1,22 @@
 # Commands
 
-All commands require **Operator permission level 2**.
+All commands need **operator level 2**.
 
-## `/setweaver editor`
+| Command | Description |
+|---|---|
+| `/setweaver editor` | Opens the Sets Manager (see [Set Editor](Set-Editor)). |
+| `/setweaver set <player> <role>` | Sets the player's role, keeps the level. |
+| `/setweaver set <player> <role> <level>` | Sets role and level (level ≥ 1). |
+| `/setweaver setyear <players> <level>` | Sets only the level of one or more players. |
+| `/setweaver check <player>` | Shows role and level of a player. |
 
-Opens the **Sets Manager GUI** — the main hub for creating, editing, and managing armor sets.
+`<player>` and `<players>` accept names and selectors (`@s`, `@a[…]`). Role names are stored in lower case and may
+contain `a-z 0-9 _ . + -`. Role and level are saved with the player and survive death and relogging.
 
-## `/setweaver set <player> <role> <year>`
-
-Assigns a **role** and **level/year** to a player. This determines which scoped set bonuses apply to them.
-
-**Examples:**
 ```
-/setweaver set @s mage 3        → Assigns role "mage", level 3 to yourself
-/setweaver set Steve warrior 1  → Assigns role "warrior", level 1 to Steve
+/setweaver set @s mage 3
+/setweaver setyear @a[team=students] 2
+/setweaver check Steve
 ```
 
-> **Note:** Role and level data persists across death and re-login. It's stored as a player attachment (NBT).
-
-## `/setweaver check <player>`
-
-Displays the current **role** and **level** assigned to a player.
-
-**Example:**
-```
-/setweaver check @s
-→ [SetWeaver] Steve: Role = mage, Level = 3
-```
+`/reload` also reloads all set files and attribute packages.

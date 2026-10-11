@@ -1,94 +1,45 @@
 # Tooltip System
 
-SetWeaver adds dynamic tooltip information to any armor item that belongs to a registered set.
-
-## Basic Display
-
-When hovering over an armor piece, hold **SHIFT** to see set bonus information:
+Every item that belongs to a loaded set shows `[SHIFT to view Set Bonus]`. With **SHIFT**:
 
 ```
-Iron Helmet
-...
-[SHIFT to view Set Bonus]
-```
-
-With SHIFT held:
-
-```
-Iron Helmet
-...
-[Set Bonus 2/4]         ← 2 pieces worn out of 4 possible
+[Set Bonus 2/4]
 [Set: Iron Guardian]
-  Resistance I
-  +4 Armor
-  +2 Armor Toughness
-───────────────────
-Equip 2 more piece(s) for next bonus
+- Resistance I
+[Bonus Attributes]
+  Armor +2
 ```
 
-## Progress Indicator
+- `2/4`: 2 matching pieces worn, the highest threshold of the set is 4.
+- Below the first threshold: `Equip N more piece(s) for a bonus`.
+- If no set of the item applies to your role and level: `[No set bonus for your current role]`.
 
-- `[Set Bonus 2/4]` — Currently wearing 2 matching pieces, 4 is max
-- Shows which threshold is active and how many more pieces are needed
-- **Aqua** colored header
-
-## Multiple Sets
-
-When the same armor piece belongs to multiple sets (different scopes), a **pagination indicator** appears:
+## Several sets on one item
 
 ```
 [Set Bonus 2/4]  ◄ 1/3 — Scroll ►
 ```
 
-- Use **SHIFT + Mouse Scroll** to cycle through sets
-- Page wraps around (last → first, first → last)
+In an inventory, **SHIFT + mouse wheel** over the item pages through its sets.
 
-## Attribute Display Format
+## Attributes
 
-Attributes are shown with clear operation indicators:
+| Operation | Example |
+|---|---|
+| `addition` | `Armor +4` |
+| `multiply_base` | `Armor +40% (base)` |
+| `multiply_total` | `Armor +10% (total)` |
 
-| Operation | Display | Example |
-|---|---|---|
-| `addition` | `+{value} {name}` | `+4 Armor` |
-| `multiply_base` | `+{%} {name} (base)` | `+40% Armor (base)` |
-| `multiply_total` | `{name} ×{multiplier} (total)` | `Armor ×1.4 (total)` |
+Values are formatted by the attribute itself, so percentage attributes of other mods show as percentages.
+Grouped attributes collapse into one line, see [Attribute Packages](Attribute-Packages).
 
-Percentage-based attributes (like Crit Chance from mods) automatically display as percentages:
-- `+80% Crit Chance` instead of `+0.80 Crit Chance`
-
-## Effect Display
-
-Effects show in **dark purple** with their level:
-```
-  ◆ Speed II
-  ◆ Fire Resistance I
-```
-
-## Attribute Packages
-
-When [[Attribute Packages]] are configured, grouped attributes collapse:
-
-**Collapsed (default):**
-```
-  Defense Increased [ALT]
-```
-
-**Expanded (hold ALT):**
-```
-  Defense:
-    +4 Armor
-    +2 Armor Toughness
-    +0.5 Knockback Resistance
-```
-
-## Color Legend
+## Colors
 
 | Color | Element |
 |---|---|
-| **Aqua** | Set bonus header `[Set Bonus X/Y]` |
-| **Gold** | Set name `[Set: Name]` |
-| **Green** | Attribute values |
-| **Dark Green** | Modifier suffixes `(base)`, `(total)` |
-| **Dark Purple** | Potion effects |
-| **Yellow** | Package header (when expanded) |
-| **Gray** | Hints, secondary text, `[ALT]`/`[SHIFT]` labels |
+| Aqua | header and `[Bonus Attributes]` |
+| Gold | set name |
+| Dark purple | effects |
+| Green / dark green | attributes / `(base)`, `(total)` |
+| Yellow | expanded package name |
+| Gray | hints |

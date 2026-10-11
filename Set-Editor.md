@@ -1,95 +1,50 @@
-# Set Editor — Creating & Editing Sets
+# Set Editor
 
-## Sets Manager (Main Screen)
+All editor actions run on the server: it checks operator level 2, writes the files, reloads and sends the result to
+every player. On a dedicated server nothing is written on the client.
 
-Open with `/setweaver editor`. This is the central hub.
+## Sets Manager
 
-### Layout
+Open with `/setweaver editor`.
 
 | Panel | Content |
 |---|---|
-| **Left** | Scrollable list of all loaded sets, grouped by category. Sets without applicable effects/attributes appear under "Not Active". |
-| **Right** | Detail view of the selected set (tag, scope, part thresholds with effects & attributes) |
+| Left | All loaded sets, grouped by tag. Sets without any effect or attribute are listed under "Not Active". Colored dots: yellow = everyone, blue = all roles of one level, green = one role and level. |
+| Right | Details of the selected set, or validation results. |
 
-### Bottom Buttons
+Bottom buttons:
 
 | Button | Action |
 |---|---|
-| **Reload** | Reloads all set definitions from disk and syncs to all players |
-| **Validate** | Runs validation checks on all set files (see [[Validation]]) |
-| **Tags** | Opens the Tag Browser — lists all tags containing armor items |
-| **Packages** | Opens the [[Attribute Packages]] editor |
-| **Create** | Starts the Set Wizard to create a new set |
-| **Close** | Closes the GUI |
+| **Reload** | Server reloads all set files and attribute packages and syncs them |
+| **Validate** | Server checks all set files, results appear on the right (see [Validation](Validation)) |
+| **Tags** | Tag browser: every item tag that contains armor, with its items |
+| **Packages** | [Attribute Packages](Attribute-Packages) editor |
+| **Create** | Set Wizard for a new set |
+| **Close** | Closes the screen |
 
-### Inline Set Actions
+Icons next to the selected set: **✎** edit, **❏** copy into another scope (opens the wizard), **✖** delete (asks
+for confirmation). Arrow keys move the selection.
 
-When a set is selected, action icons appear next to it:
+## Set Wizard (step 1)
 
-| Icon | Action |
-|---|---|
-| **Edit** (pencil) | Opens the Set Editor for the selected set |
-| **Copy** | Creates a duplicate with a new name via the Wizard |
-| **Delete** (✕) | Removes the set file |
+1. **Tag** – which items belong to the set (only tags that contain armor are listed).
+2. **Display Name** – optional name for tooltips.
+3. **Role** – "All Roles" or a role; type a new name to create one.
+4. **Level** – "All Levels" or 1–99. A specific role needs a specific level.
 
----
+If a set with exactly this scope exists, it is opened for editing. When copying, the source's thresholds are taken
+over unless the target scope already exists.
 
-## Set Wizard (Step 1)
+## Set Editor (step 2)
 
-The Wizard guides you through defining the set's identity:
-
-1. **Tag** — Select an existing item tag or type a custom one (e.g., `c:armors/iron`)
-   - Tags determine which armor pieces belong to this set
-   - Only tags containing armor items are shown
-2. **Role Scope** — `ALL` (applies to everyone) or a specific role name
-3. **Level Scope** — `ALL` or a specific level number
-4. **Display Name** — Shown in tooltips (e.g., "Iron Guardian")
-
-> **Rule:** If you choose a specific role, you must also choose a specific level (or ALL for both).
-
----
-
-## Set Editor (Step 2)
-
-After the Wizard, or when editing an existing set:
-
-### Part Thresholds
-
-Each set has 4 possible thresholds: **1 Part**, **2 Part**, **3 Part**, **4 Part**.
-
-- **Toggle** each threshold on/off
-- The system applies the **highest threshold** that the player meets
-  - Example: With 3 pieces equipped and thresholds at 2 and 4 → the 2 Part bonus is active
-- Thresholds are **independent** — the 4 Part bonus replaces the 2 Part bonus entirely (no stacking)
-
-### Adding Effects
-
-Click **+ Effect** on a part threshold to add a potion effect:
-1. Select the effect from a searchable list (all registered effects, including modded)
-2. Set the **amplifier** (0 = Level I, 1 = Level II, ..., 9 = Level X)
-
-### Adding Attributes
-
-Click **+ Attribute** on a part threshold to add an attribute modifier:
-1. Select the attribute from a searchable list
-2. Choose the **operation**:
-   - `addition` — Flat value added (e.g., `+4 Armor`)
-   - `multiply_base` — Percentage of base value (e.g., `+40% Armor (base)`)
-   - `multiply_total` — Multiplier on final value (e.g., `Armor ×1.4 (total)`)
-3. Enter the **value**
-
-### Attribute Operations Explained
-
-| Operation | Value `0.4` on Armor | Tooltip Display | How It Works |
-|---|---|---|---|
-| `addition` | +0.4 flat armor | `+0.4 Armor` | Added directly to base |
-| `multiply_base` | +40% of base | `+40% Armor (base)` | Multiplies base value, applied before total |
-| `multiply_total` | ×1.4 final | `Armor ×1.4 (total)` | Multiplies the entire final value |
-
-### Preview
-
-The editor shows a live preview of each part's bonuses with human-readable attribute formatting (respecting percentage-based attributes like Crit Chance).
-
-### Save
-
-Click **Save** to write the JSON file and sync to all connected players immediately.
+- Tabs **1 Piece … 4 Pieces** are the thresholds; the number on a tab counts its entries. Empty thresholds are not
+  saved.
+- **+ Effect**: pick an effect, then the amplifier (0 = level I).
+- **+ Attribute**: pick an attribute, value and operation; a live preview shows the result.
+- **- Remove** removes the selected entry.
+- Click an effect's level, an attribute's value or its operation to change it in place (Enter confirms, Esc
+  cancels; clicking the operation cycles through the three operations).
+- **Copy from…** replaces the current threshold with a copy of another one.
+- **Save** sends the set to the server; **Save & Exit** also returns to the manager; **Back** returns without
+  saving.

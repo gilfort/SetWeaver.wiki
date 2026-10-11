@@ -1,105 +1,71 @@
 # Armor Set JSON Format
 
-While the in-game editor handles file creation, understanding the JSON format is useful for bulk editing or automation.
+The editor writes these files for you; the format matters for bulk editing.
 
-## File Naming
-
-```
-{namespace}__{tagpath}.json
-```
-
-The tag `c:armors/iron` becomes the filename `c__armors__iron.json` (colons → `__`, slashes → `__`).
-
-## File Location
+## File name and location
 
 ```
-config/setweaver/set_armor/<role>/<level>/<filename>.json
+config/setweaver/set_armor/<scope folder>/<namespace>__<path>.json
 ```
 
-See [[Roles & Levels]] for directory structure details.
+The file name is the item tag: the first `__` stands for `:`, every further `__` for `/`.
 
-## Full Example
+| Tag | File name |
+|---|---|
+| `c:armors` | `c__armors.json` |
+| `c:armors/iron` | `c__armors__iron.json` |
+| `setweaver:heavy_armor` | `setweaver__heavy_armor.json` |
+
+Scope folders: see [Roles & Levels](Roles-and-Levels). Only files ending in `.json` are loaded.
+
+## Example
 
 ```json
 {
   "displayName": "Iron Guardian",
   "parts": {
     "2Part": {
-      "Effects": [
-        {
-          "Effect": "minecraft:resistance",
-          "Amplifier": 0
-        }
-      ],
-      "Attributes": [
-        {
-          "attribute": "minecraft:generic.armor",
-          "value": 2.0,
-          "modifier": "addition"
-        }
-      ]
+      "Effects": [ { "Effect": "minecraft:resistance", "Amplifier": 0 } ],
+      "Attributes": [ { "attribute": "minecraft:generic.armor", "value": 2.0, "modifier": "addition" } ]
     },
     "4Part": {
       "Effects": [
-        {
-          "Effect": "minecraft:resistance",
-          "Amplifier": 1
-        },
-        {
-          "Effect": "minecraft:fire_resistance",
-          "Amplifier": 0
-        }
+        { "Effect": "minecraft:resistance", "Amplifier": 1 },
+        { "Effect": "minecraft:fire_resistance", "Amplifier": 0 }
       ],
       "Attributes": [
-        {
-          "attribute": "minecraft:generic.armor",
-          "value": 4.0,
-          "modifier": "addition"
-        },
-        {
-          "attribute": "minecraft:generic.armor_toughness",
-          "value": 0.2,
-          "modifier": "multiply_base"
-        }
+        { "attribute": "minecraft:generic.armor", "value": 4.0, "modifier": "addition" },
+        { "attribute": "minecraft:generic.armor_toughness", "value": 0.2, "modifier": "multiply_base" }
       ]
     }
   }
 }
 ```
 
-## Field Reference
-
-### Root Object
-
-| Field | Type | Required | Description |
-|---|---|---|---|
-| `displayName` | String | Yes | Human-readable set name shown in tooltips |
-| `parts` | Object | Yes | Part thresholds (`1Part`, `2Part`, `3Part`, `4Part`) |
-
-### Part Threshold
+## Fields
 
 | Field | Type | Description |
 |---|---|---|
-| `Effects` | Array | Potion effects applied when threshold is met |
-| `Attributes` | Array | Attribute modifiers applied when threshold is met |
+| `displayName` | string, optional | Name in tooltips; without it the tag path is used (`c:iron_armors` → "Iron") |
+| `parts` | object | Thresholds `1Part` … `4Part` |
+| `Effects[].Effect` | string | Effect id, e.g. `minecraft:speed` |
+| `Effects[].Amplifier` | int 0–9 | 0 = level I, 9 = level X |
+| `Attributes[].attribute` | string | Attribute id, e.g. `minecraft:generic.max_health` |
+| `Attributes[].value` | number | Amount |
+| `Attributes[].modifier` | string | `addition`, `multiply_base` or `multiply_total` |
 
-### Effect Entry
+The old map form `"Attributes": { "<id>": { "value": …, "modifier": … } }` is still read.
 
-| Field | Type | Example | Description |
-|---|---|---|---|
-| `Effect` | String | `"minecraft:speed"` | Namespaced effect ID |
-| `Amplifier` | Integer | `0` | Effect level (0 = I, 1 = II, ..., 9 = X) |
+## Thresholds
 
-### Attribute Entry
+- The **highest reached** threshold is active; 3 pieces with `2Part` and `4Part` defined → `2Part`.
+- Each threshold is complete on its own; reaching `4Part` replaces `2Part`.
+- Effects last 10 seconds and are refreshed every 3 seconds while worn.
 
-| Field | Type | Example | Description |
-|---|---|---|---|
-| `attribute` | String | `"minecraft:generic.armor"` | Namespaced attribute ID |
-| `value` | Double | `4.0` | Numeric value |
-| `modifier` | String | `"addition"` | Operation type: `addition`, `multiply_base`, or `multiply_total` |
+## Operations
 
-## Threshold Behavior
-
-- Only the **highest matching threshold** is active (no stacking)
-- With 3 pieces equipped and thresholds `2Part` and `4Part` defined: `2Part` is active
-- Each threshold is a **complete** bonus definition — design them as standalone tiers
+| `modifier` | Value `0.4` on armor | Meaning |
+|---|---|---|
+| `addition` | +0.4 armor | added to the base value |
+| `multiply_base` | +40 % of base | `(base + additions) × 0.4` is added |
+| `multiply_total` | ×1.4 | the final value is multiplied by `1 + value` |
